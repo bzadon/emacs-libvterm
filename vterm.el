@@ -81,6 +81,10 @@ is `-DUSE_SYSTEM_LIBVTERM=Off'."
   :type 'string
   :group 'vterm)
 
+(defcustom vterm-start-shell "/bin/sh"
+  :type 'string
+  :group 'vterm)
+
 (defcustom vterm-always-compile-module nil
   "If not nil, if `vterm-module' is not found, compile it without asking.
 
@@ -798,7 +802,7 @@ Exceptions are defined by `vterm-keymap-exceptions'."
            :name "vterm"
            :buffer (current-buffer)
            :command
-           `("/bin/sh" "-c"
+           `(vterm-start-shell "-c"
              ,(format
                "stty -nl sane %s erase ^? rows %d columns %d >/dev/null && exec %s"
                ;; Some stty implementations (i.e. that of *BSD) do not
